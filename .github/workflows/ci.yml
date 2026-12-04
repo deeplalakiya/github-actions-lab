@@ -1,0 +1,24 @@
+name: Build and Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Application
+        run: |
+          mkdir -p build
+          cp index.html build/
+
+      - name: Test Application
+        run: |
+          test -f build/index.html
+          grep -q "Hello DevOps" build/index.html
+          echo "All tests passed!"
